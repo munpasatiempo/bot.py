@@ -13,13 +13,10 @@ logger = logging.getLogger("telegram-bot")
 TOKEN = os.getenv("BOT_TOKEN")  # Set this in your hosting environment (Render/Railway/etc.)
 
 # --- Handlers ---
-async def start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
-    """Replies when user sends /start."""
-    await update.message.reply_text(
-        "Hello! 👋\n\n"
-        "✅ Online na ako.\n"
-        "Mag-message ka lang at magre-reply ako (echo bot)."
-    )
+async def echo(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    print(update.effective_chat.id)  # ← add this line
+    await update.message.reply_text(f"Natanggap ko: {update.message.text}")
+
 
 async def echo(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     """Replies to normal text messages."""
